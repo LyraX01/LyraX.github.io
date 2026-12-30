@@ -39,6 +39,25 @@
 
 <body>
 
+<div id="mouse-glow"></div>
+
+<script>
+const glow = document.getElementById("mouse-glow");
+
+document.addEventListener("mousemove", (e) => {
+  glow.style.left = e.clientX + "px";
+  glow.style.top = e.clientY + "px";
+});
+
+document.addEventListener("mouseleave", () => {
+  glow.style.opacity = "0";
+});
+
+document.addEventListener("mouseenter", () => {
+  glow.style.opacity = "1";
+});
+</script>
+
   <video autoplay loop playsinline id="background-video">
     <source src="arkaplan.mp4" type="video/mp4">
   </video>
